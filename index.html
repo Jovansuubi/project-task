@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SSERUBO T JOVAN SUUBI - Final Exam</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-frame">
+    <header class="exam-header">
+      <h1>SSERUBO T JOVAN SUUBI - Final Exam</h1>
+    </header>
+
+    <main class="exam-main">
+      <section class="top-grid" aria-label="Profile Photo and Student Details">
+        <div class="image-column">
+          <div
+            class="image-box"
+            id="imageViewer"
+            role="button"
+            tabindex="0"
+            title="Click to view next image"
+            aria-label="Profile photo viewer, click to switch to next image"
+          >
+            <img
+              id="profileImage"
+              src="images/IMG_20260501_122532_592.jpg"
+              alt="SSERUBO T JOVAN SUUBI portrait"
+            >
+            <span class="image-counter" id="imageCounter">1 / 2 &middot; Click image for next</span>
+          </div>
+
+          <div class="image-controls">
+            <button type="button" class="nav-btn" id="nextBtn">Next Image</button>
+            <button type="button" class="nav-btn" id="prevBtn">Previous Image</button>
+          </div>
+        </div>
+
+        <div class="details-box" aria-label="Student Details">
+          <h2>Your Details</h2>
+          <ul class="details-list">
+            <li><span class="label">Name:</span> SSERUBO T JOVAN SUUBI</li>
+            <li><span class="label">Reg No:</span> 26/BSE/BU/R/0012</li>
+            <li><span class="label">Exam No:</span> 26SEM/BU/Exam</li>
+            <li>
+              <span class="label">Email:</span>
+              <a href="mailto:jovansserubbo.t.4@gmail.com">jovansserubbo.t.4@gmail.com</a>
+            </li>
+            <li>
+              <span class="label">Phone Contact:</span>
+              <a href="tel:0773548513">0773548513</a>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="links-grid" aria-label="Website Links">
+        <div class="links-box">
+          <h2>Personal Website Links:</h2>
+          <div class="link-actions">
+            <a class="site-link primary" href="https://jovansuubi.github.io/Term-paper/" target="_blank" rel="noopener noreferrer">
+              Page Link (GitHub Pages)
+            </a>
+            <a class="site-link secondary" href="https://github.com/Jovansuubi/Term-paper.git" target="_blank" rel="noopener noreferrer">
+              Git Repository Link
+            </a>
+          </div>
+        </div>
+
+        <div class="links-box">
+          <h2>Organisational Website Links:</h2>
+          <div class="link-actions">
+            <a class="site-link primary" href="https://jovansuubi.github.io/PROJECT-WORK/" target="_blank" rel="noopener noreferrer">
+              Page Link (GitHub Pages)
+            </a>
+            <a class="site-link secondary" href="https://github.com/Jovansuubi/PROJECT-WORK.git" target="_blank" rel="noopener noreferrer">
+              Git Repository Link
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="exam-footer">
+      <p>Designed by SSERUBO T JOVAN SUUBI</p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const photos = [
+        {
+          src: "images/IMG_20260501_122532_592.jpg",
+          alt: "SSERUBO T JOVAN SUUBI portrait in green shirt"
+        },
+        {
+          src: "images/IMG_20250507_175852_958.jpg",
+          alt: "SSERUBO T JOVAN SUUBI portrait"
+        }
+      ];
+
+      let currentIndex = 0;
+      const imageEl = document.getElementById("profileImage");
+      const counterEl = document.getElementById("imageCounter");
+      const viewerEl = document.getElementById("imageViewer");
+      const nextBtn = document.getElementById("nextBtn");
+      const prevBtn = document.getElementById("prevBtn");
+
+      function renderPhoto() {
+        const current = photos[currentIndex];
+        imageEl.src = current.src;
+        imageEl.alt = current.alt;
+        counterEl.textContent = (currentIndex + 1) + " / " + photos.length + " \u00B7 Click image for next";
+      }
+
+      function showNext() {
+        currentIndex = (currentIndex + 1) % photos.length;
+        renderPhoto();
+      }
+
+      function showPrev() {
+        currentIndex = (currentIndex - 1 + photos.length) % photos.length;
+        renderPhoto();
+      }
+
+      viewerEl.addEventListener("click", showNext);
+      viewerEl.addEventListener("keydown", function (event) {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          showNext();
+        }
+      });
+
+      nextBtn.addEventListener("click", showNext);
+      prevBtn.addEventListener("click", showPrev);
+    })();
+  </script>
+</body>
+</html>
